@@ -7,6 +7,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Provider } from 'react-redux';
 
 import { DatabaseGate } from '@/core/db/react/DatabaseGate';
+import { SessionProvider } from '@/core/session/SessionProvider';
 import { store } from '@/store';
 import { useAppSelector } from '@/store/hooks';
 import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
@@ -18,7 +19,9 @@ export default function RootLayout() {
         <Provider store={store}>
           <ThemeProvider>
             <DatabaseGate>
-              <RootNavigator />
+              <SessionProvider>
+                <RootNavigator />
+              </SessionProvider>
             </DatabaseGate>
           </ThemeProvider>
         </Provider>
@@ -28,16 +31,14 @@ export default function RootLayout() {
 }
 
 /**
- * Route guard: the (unlocked) group is only reachable while a session is unlocked.
- * When the guard flips (lock, logout, profile switch) Expo Router removes the
- * protected screens and redirects to the first available route, (locked)/welcome.
+ * Route guard: the (unlocked) group exists only while a profile session is active.
+ * Lock / switch / auto-lock flips the guard and Expo Router returns to (locked).
  */
 function RootNavigator() {
   const isUnlocked = useAppSelector((s) => s.auth.status === 'unlocked');
   const { colors, scheme } = useTheme();
 
   useEffect(() => {
-    // Root view background behind screens (avoids white flashes in dark mode).
     SystemUI.setBackgroundColorAsync(colors.background).catch(() => undefined);
   }, [colors.background]);
 

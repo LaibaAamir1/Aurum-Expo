@@ -1,6 +1,6 @@
 import { makeStore } from '@/store';
 import { sessionEnded } from '@/store/actions';
-import { devShellPreviewEntered, initialAuthState } from '@/store/slices/authSlice';
+import { initialAuthState, sessionStarted } from '@/store/slices/authSlice';
 import { colorSchemePreferenceChanged, initialUiState } from '@/store/slices/uiSlice';
 
 describe('store', () => {
@@ -10,15 +10,15 @@ describe('store', () => {
     expect(store.getState().ui).toEqual(initialUiState);
   });
 
-  it('dev shell preview unlocks without a profile (jest runs with __DEV__ = true)', () => {
+  it('sessionStarted records only status + profile id (never keys or content)', () => {
     const store = makeStore();
-    store.dispatch(devShellPreviewEntered());
-    expect(store.getState().auth).toEqual({ status: 'unlocked', activeProfileId: null, devPreview: true });
+    store.dispatch(sessionStarted({ profileId: 'p1' }));
+    expect(store.getState().auth).toEqual({ status: 'unlocked', activeProfileId: 'p1' });
   });
 
   it('sessionEnded resets auth state', () => {
     const store = makeStore();
-    store.dispatch(devShellPreviewEntered());
+    store.dispatch(sessionStarted({ profileId: 'p1' }));
     store.dispatch(sessionEnded());
     expect(store.getState().auth).toEqual(initialAuthState);
   });

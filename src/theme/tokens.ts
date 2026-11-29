@@ -1,11 +1,13 @@
 /**
  * Design tokens for Aurum.
  *
- * ⚠️ BRANDING PENDING — every color value below is a NEUTRAL GRAYSCALE PLACEHOLDER.
- * They are deliberately not a brand palette. When the original Aurum branding
- * (logo, colors, fonts) is supplied, only this file and the assets change;
- * components consume semantic names (e.g. `colors.primary`), never raw values.
+ * ⚠️ PROVISIONAL BRAND VALUES — the owner described the palette (light ivory, forest-green
+ * typography, sage-soft fingerprint ring, gold + forest accents) but has not yet supplied exact
+ * hex codes. These approximations are replaced as soon as D:\RN\Aurum-Expo\branding\ provides
+ * them. Components only use semantic names, so only this file changes.
  */
+
+export type MoodPastel = 'lavender' | 'peach' | 'mint' | 'sky' | 'butter' | 'rose';
 
 export type ColorTokens = {
   background: string;
@@ -16,42 +18,61 @@ export type ColorTokens = {
   textMuted: string;
   primary: string;
   onPrimary: string;
+  accent: string;
+  onAccent: string;
+  sage: string;
+  sageSoft: string;
   danger: string;
   onDanger: string;
+  success: string;
   focus: string;
   placeholderMark: string;
+  pastel: Record<MoodPastel, string>;
 };
 
+/** true until the owner's branding assets/hex codes are applied. */
 export const PLACEHOLDER_BRANDING = true;
 
 const lightColors: ColorTokens = {
-  background: '#FAFAFA',
+  background: '#FBF8F1', // ivory (provisional)
   surface: '#FFFFFF',
-  surfaceAlt: '#F0F0F0',
-  border: '#D9D9D9',
-  text: '#1A1A1A',
-  textMuted: '#5C5C5C',
-  primary: '#2E2E2E',
+  surfaceAlt: '#F3EFE4',
+  border: '#E6E0D2',
+  text: '#1F3D2B', // forest green (provisional)
+  textMuted: '#5E6B61',
+  primary: '#1F4D36',
   onPrimary: '#FFFFFF',
+  accent: '#C9A227', // gold (provisional)
+  onAccent: '#1F2A17',
+  sage: '#9DB59A',
+  sageSoft: '#E4ECDF',
   danger: '#B3261E',
   onDanger: '#FFFFFF',
-  focus: '#7A7A7A',
-  placeholderMark: '#BDBDBD',
+  success: '#2E7D4F',
+  focus: '#6A8F73',
+  placeholderMark: '#C9C2B0',
+  pastel: { lavender: '#ECE6FA', peach: '#FDE8DA', mint: '#DDF2E5', sky: '#DDEBF9', butter: '#FBF1C9', rose: '#F9DFE5' },
 };
 
 const darkColors: ColorTokens = {
-  background: '#121212',
-  surface: '#1C1C1C',
-  surfaceAlt: '#262626',
-  border: '#3A3A3A',
-  text: '#F2F2F2',
-  textMuted: '#A8A8A8',
-  primary: '#E6E6E6',
-  onPrimary: '#121212',
+  background: '#121A15',
+  surface: '#1B251E',
+  surfaceAlt: '#243029',
+  border: '#33423A',
+  text: '#EEF2EA',
+  textMuted: '#A8B5AA',
+  primary: '#9CC9A8',
+  onPrimary: '#10251A',
+  accent: '#E2C35A',
+  onAccent: '#1F2A17',
+  sage: '#6E8A72',
+  sageSoft: '#26352B',
   danger: '#F2B8B5',
   onDanger: '#601410',
-  focus: '#8C8C8C',
-  placeholderMark: '#4D4D4D',
+  success: '#7CC79A',
+  focus: '#8FB79A',
+  placeholderMark: '#4D5A50',
+  pastel: { lavender: '#2E2A3D', peach: '#3B2E26', mint: '#233A2D', sky: '#22303D', butter: '#3A3523', rose: '#3B2A2F' },
 };
 
 export const spacing = {
@@ -66,9 +87,10 @@ export const spacing = {
 } as const;
 
 export const radii = {
-  sm: 6,
-  md: 10,
-  lg: 16,
+  sm: 8,
+  md: 14,
+  lg: 22,
+  xl: 30,
   pill: 999,
 } as const;
 
@@ -78,8 +100,8 @@ export const MIN_TOUCH_TARGET = 48;
 // System font until the Aurum brand font is supplied.
 export const typography = {
   display: { fontSize: 32, lineHeight: 40, fontWeight: '700' },
-  title: { fontSize: 22, lineHeight: 28, fontWeight: '700' },
-  subtitle: { fontSize: 17, lineHeight: 24, fontWeight: '600' },
+  title: { fontSize: 24, lineHeight: 30, fontWeight: '700' },
+  subtitle: { fontSize: 18, lineHeight: 24, fontWeight: '600' },
   body: { fontSize: 16, lineHeight: 24, fontWeight: '400' },
   label: { fontSize: 14, lineHeight: 20, fontWeight: '600' },
   caption: { fontSize: 12, lineHeight: 16, fontWeight: '400' },

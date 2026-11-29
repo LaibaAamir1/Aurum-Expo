@@ -27,6 +27,11 @@ CREATE TABLE profiles (
   biometric_enabled   INTEGER NOT NULL DEFAULT 0 CHECK (biometric_enabled IN (0, 1)),
   key_version         INTEGER NOT NULL DEFAULT 1 CHECK (key_version >= 1),
   deletion_pending_at INTEGER NULL     CHECK (deletion_pending_at IS NULL OR deletion_pending_at >= created_at),
+  -- Per-profile brute-force protection (app-enforced lockout; never wipes data)
+  failed_pin_attempts      INTEGER NOT NULL DEFAULT 0 CHECK (failed_pin_attempts >= 0),
+  pin_locked_until         INTEGER NULL,
+  failed_recovery_attempts INTEGER NOT NULL DEFAULT 0 CHECK (failed_recovery_attempts >= 0),
+  recovery_locked_until    INTEGER NULL,
   created_at          INTEGER NOT NULL CHECK (created_at > 0),
   updated_at          INTEGER NOT NULL CHECK (updated_at >= created_at),
   last_unlock_at      INTEGER NULL     CHECK (last_unlock_at IS NULL OR last_unlock_at >= created_at),

@@ -7,8 +7,15 @@ The legacy project at `D:\RN\Aurum` is **off-limits** and is not used as a refer
 |---|---|
 | 1 Architecture | Approved 2026-11-26 |
 | 2 Expo foundation | Accepted (subject to device testing) |
-| 3 Database foundation | Implemented 2026-11-27 — awaiting review + on-device self-test results |
-| 4 Security (Keystore module, AES-128-GCM) | Not started — needs approval |
+| 3 Database foundation | Implemented 2026-11-27 — on-device self-test still pending |
+| Core milestone (security, auth, profiles, mood, camera, weather, journal, capsules, wins, challenges) | Implemented 2026-11-29 — not yet verified on a physical phone |
+| Trusted Circle | Blocked: needs the owner's Firebase project |
+| Branding / onboarding art | Placeholders until assets arrive in `branding/` |
+
+Native Keystore module: `modules/aurum-keystore` (Kotlin, local Expo module). Auth service:
+`src/core/auth/authService.ts`. Session (key held only in the codec, revocable scope):
+`src/core/session/SessionProvider.tsx`. Migration 0001 was amended under D10 (lockout counters added
+to `profiles`) — allowed because no real user data exists yet.
 
 ---
 

@@ -1,0 +1,9 @@
+expo.modules.aurumkeystore.aurum-keystore-pngs-0 D:\RN\Aurum-Expo\modules\aurum-keystore\android\build\generated\res\pngs\debug
+expo.modules.aurumkeystore.aurum-keystore-updated_navigation_xml-1 D:\RN\Aurum-Expo\modules\aurum-keystore\android\build\generated\updated_navigation_xml\debug
+expo.modules.aurumkeystore.aurum-keystore-mergeDebugResources-2 D:\RN\Aurum-Expo\modules\aurum-keystore\android\build\intermediates\incremental\debug\mergeDebugResources\merged.dir
+expo.modules.aurumkeystore.aurum-keystore-mergeDebugResources-3 D:\RN\Aurum-Expo\modules\aurum-keystore\android\build\intermediates\incremental\debug\mergeDebugResources\stripped.dir
+expo.modules.aurumkeystore.aurum-keystore-debug-4 D:\RN\Aurum-Expo\modules\aurum-keystore\android\build\intermediates\merged_res\debug\mergeDebugResources
+expo.modules.aurumkeystore.aurum-keystore-debug-5 D:\RN\Aurum-Expo\modules\aurum-keystore\android\build\intermediates\packaged_res\debug\packageDebugResources
+expo.modules.aurumkeystore.aurum-keystore-debug-6 D:\RN\Aurum-Expo\modules\aurum-keystore\android\src\debug\res
+expo.modules.aurumkeystore.aurum-keystore-main-7 D:\RN\Aurum-Expo\modules\aurum-keystore\android\src\main\res
+gradleHome-0 C:\Users\DELL\.gradle

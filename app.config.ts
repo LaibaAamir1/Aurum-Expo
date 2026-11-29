@@ -49,12 +49,33 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       monochromeImage: './assets/android-icon-monochrome.png',
     },
     predictiveBackGestureEnabled: false,
+    // Least privilege: approximate location only (weather), camera only for the mood check-in,
+    // no microphone, no legacy storage access.
+    permissions: ['android.permission.CAMERA', 'android.permission.ACCESS_COARSE_LOCATION', 'android.permission.USE_BIOMETRIC'],
+    blockedPermissions: [
+      'android.permission.ACCESS_FINE_LOCATION',
+      'android.permission.ACCESS_BACKGROUND_LOCATION',
+      'android.permission.RECORD_AUDIO',
+      'android.permission.READ_EXTERNAL_STORAGE',
+      'android.permission.WRITE_EXTERNAL_STORAGE',
+      'android.permission.SYSTEM_ALERT_WINDOW',
+    ],
   },
   plugins: [
     'expo-router',
     'expo-status-bar',
     // SQLCipher intentionally off (docs/ARCHITECTURE.md → SQLCipher decision).
     ['expo-sqlite', { useSQLCipher: false }],
+    [
+      'expo-camera',
+      {
+        cameraPermission: 'Aurum uses the front camera only when you choose the camera mood check-in. Photos are not saved.',
+        microphonePermission: false,
+        recordAudioAndroid: false,
+        barcodeScannerEnabled: false,
+      },
+    ],
+    ['expo-location', { locationWhenInUsePermission: 'Aurum uses your approximate location to show local weather.' }],
   ],
   experiments: {
     typedRoutes: true,

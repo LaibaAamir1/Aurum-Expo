@@ -1,0 +1,20 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.aurum.keystore'
+version = '0.1.0'
+
+android {
+  namespace "expo.modules.aurumkeystore"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+}
+
+dependencies {
+  // BiometricPrompt with CryptoObject (fingerprint convenience unlock bound to a Keystore key)
+  implementation "androidx.biometric:biometric:1.1.0"
+}

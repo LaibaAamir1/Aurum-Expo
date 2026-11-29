@@ -33,7 +33,7 @@ const rule = (patterns, paths = [SCOPE_TOKEN]) => ({
   'no-restricted-imports': ['error', { patterns, paths }],
 });
 
-const TEST_FILES = ['**/__tests__/**', '**/*.test.ts', '**/*.test.tsx', 'src/core/db/testing/**'];
+const TEST_FILES = ['**/__tests__/**', '**/*.test.ts', '**/*.test.tsx', 'src/**/testing/**'];
 
 module.exports = defineConfig([
   expoConfig,

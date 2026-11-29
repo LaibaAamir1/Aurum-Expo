@@ -13,6 +13,7 @@ const FORBIDDEN = [
   'AURUM_TEST_CODEC_DO_NOT_SHIP',
   'AURUM_TEST_NODE_DRIVER_DO_NOT_SHIP',
   'AURUM_TEST_FS_DO_NOT_SHIP',
+  'AURUM_TEST_FAKE_KEYSTORE_DO_NOT_SHIP',
   'AURUM_DEV_SELF_TEST_DO_NOT_SHIP',
 ];
 // Must be present: proves strings are searchable in the Hermes bytecode bundle

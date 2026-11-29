@@ -17,20 +17,15 @@ describe('tokens', () => {
   it('light and dark define the same semantic color names', () => {
     const keys = (c: ColorTokens) => Object.keys(c).sort();
     expect(keys(themes.dark.colors)).toEqual(keys(themes.light.colors));
+    expect(Object.keys(themes.dark.colors.pastel).sort()).toEqual(Object.keys(themes.light.colors.pastel).sort());
   });
 
-  it('colors are still the neutral placeholders (no invented brand palette)', () => {
+  it('brand values are still flagged provisional until the owner supplies branding', () => {
     expect(PLACEHOLDER_BRANDING).toBe(true);
-    const isGray = (hex: string) => {
-      const [r, g, b] = [hex.slice(1, 3), hex.slice(3, 5), hex.slice(5, 7)].map((h) => parseInt(h, 16));
-      return r === g && g === b;
-    };
-    // Only `danger`/`onDanger` are allowed to be non-gray (functional, not branding).
-    for (const theme of Object.values(themes)) {
-      for (const [name, value] of Object.entries(theme.colors)) {
-        if (name === 'danger' || name === 'onDanger') continue;
-        expect({ name, gray: isGray(value) }).toEqual({ name, gray: true });
-      }
-    }
+  });
+
+  it('all colors are valid hex', () => {
+    const flat = (c: ColorTokens) => [...Object.values(c).filter((v): v is string => typeof v === 'string'), ...Object.values(c.pastel)];
+    for (const t of Object.values(themes)) for (const v of flat(t.colors)) expect(v).toMatch(/^#[0-9A-F]{6}$/i);
   });
 });

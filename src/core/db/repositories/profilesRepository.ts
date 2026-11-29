@@ -52,9 +52,11 @@ type ProfileRow = {
   key_version: number;
 };
 
+const bytes16 = z.custom<Uint8Array>((v) => v instanceof Uint8Array && v.length === 16, { message: 'salt_16' });
+
 const createSchema = z.strictObject({
   displayName: displayNameSchema,
-  pinKdfSalt: z.instanceof(Uint8Array).refine((b) => b.length === 16, { message: 'salt_16' }),
+  pinKdfSalt: bytes16,
   pinKdfParams: z.string().refine(
     (s) => {
       try {
@@ -65,10 +67,7 @@ const createSchema = z.strictObject({
     },
     { message: 'json' },
   ),
-  recoverySalt: z
-    .instanceof(Uint8Array)
-    .refine((b) => b.length === 16, { message: 'salt_16' })
-    .nullable(),
+  recoverySalt: bytes16.nullable(),
 });
 export type CreateProfileInput = z.infer<typeof createSchema>;
 
@@ -122,11 +121,12 @@ export class ProfilesRepository {
     return rows.map((r) => r.id);
   }
 
-  async create(input: CreateProfileInput): Promise<ProfileSummary> {
+  /** `options.id` lets the auth module create the profile with an id it already used for Keystore aliases. */
+  async create(input: CreateProfileInput, options: { id?: string } = {}): Promise<ProfileSummary> {
     const parsed = createSchema.safeParse(input);
     if (!parsed.success) throw new ValidationError('profiles', zodIssues(parsed.error));
     const v = parsed.data;
-    const id = this.deps.newId();
+    const id = options.id ?? this.deps.newId();
     const now = this.deps.now();
     await this.write(async (tx) => {
       await tx.run(

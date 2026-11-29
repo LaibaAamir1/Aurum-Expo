@@ -9,7 +9,7 @@ const config = getDefaultConfig(__dirname);
  * - every __tests__ directory
  * Jest does not use Metro, so tests are unaffected. `npm run verify:bundle` double-checks.
  */
-const blocked = [/[\\/]src[\\/]core[\\/]db[\\/]testing[\\/].*/, /[\\/]src[\\/].*[\\/]__tests__[\\/].*/];
+const blocked = [/[\\/]src[\\/](.*[\\/])?testing[\\/].*/, /[\\/]src[\\/].*[\\/]__tests__[\\/].*/];
 const existing = config.resolver.blockList;
 config.resolver.blockList = [...(Array.isArray(existing) ? existing : existing ? [existing] : []), ...blocked];
 

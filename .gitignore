@@ -42,3 +42,6 @@ yarn-error.*
 
 .idea/
 .claude/
+
+# Local APK copies (protected from expo prebuild)
+/builds
